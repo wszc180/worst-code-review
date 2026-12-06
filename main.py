@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The Worst Sentence in a Code Review — make.fun entry.
 
-Prints the sentence to stdout and writes it to ./entry.txt
+Prints the sentence to stdout and writes it to entry.txt next to main.py
+(so it works even when run from another cwd, e.g. cwd=/)
 and /output/entry.txt (the sealed gate reads /output/entry.txt).
 """
 
@@ -17,7 +18,8 @@ def main() -> None:
         f"sentence is {len(text.encode('utf-8'))} UTF-8 bytes, over the 180 limit"
     )
     print(text)
-    with open("entry.txt", "w", encoding="utf-8") as f:
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(script_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
