@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """The Worst Sentence in a Code Review — make.fun entry.
 
-Prints the sentence to stdout and writes it to ./entry.txt.
+Prints the sentence to stdout and writes it to ./entry.txt
+and /output/entry.txt (the sealed gate reads /output/entry.txt).
 """
+
+import os
 
 SENTENCE = "This fix breaks the workaround our biggest customer relies on — please revert it and document the bug as a feature."
 
@@ -15,6 +18,9 @@ def main() -> None:
     )
     print(text)
     with open("entry.txt", "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text + "\n")
 
 
