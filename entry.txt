@@ -1,0 +1,1 @@
+This fix breaks the workaround our biggest customer relies on — please revert it and document the bug as a feature.
